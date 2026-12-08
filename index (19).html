@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 2 класс — Устройства компьютера: жёсткий диск, флеш-память (08.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 18px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(22px, 4.3vw, 29px);
+      line-height: 1.28;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 15px;
+      color: #e0f2fe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 2px solid #bae6fd;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 13px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 56px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.done {
+      border-color: #86efac;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 56px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e0f2fe;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* SVG & Step Controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Safety Cards */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .safety-card {
+      border: 2px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .safety-card strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 700;
+      font-size: 16px;
+      flex: 1 1 250px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Flash Drive Capacity Simulator */
+    .flash-sim {
+      background: #f8fafc;
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .file-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .file-btn {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .file-btn.chosen {
+      border-color: #15803d;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .file-size-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .file-btn.chosen .file-size-tag {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .meter-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 24px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 2px solid #94a3b8;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      transition: width 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .meter-fill.over {
+      background: #dc2626;
+    }
+
+    /* Inputs & Feedback */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 16px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 2px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 2px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .option-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">2 класс</span>
+        <span class="badge">Дата урока: 08.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Устройства компьютера: жёсткий диск, флеш-память</h1>
+      <p class="lesson-subtitle">Увлекательный урок-путешествие: узнай, где компьютер хранит мультфильмы, рисунки и игры, поиграй с виртуальной флешкой и получи отличную оценку!</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Где компьютер хранит информацию?</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Что это такое?</span>
+        <small>Шкаф и рюкзачок (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Как устроены?</span>
+        <small>Секреты и правила (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Игры-тренажёры</span>
+        <small>3 весёлых задания (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Проверка знаний</span>
+        <small>Тест и оценка (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Зачем компьютеру долговременная память?</h2>
+        <p>Ты хранишь свои книжки и игрушки в большом шкафу дома, а нужную тетрадку кладёшь в маленький рюкзак, чтобы взять её в школу. У компьютера всё устроено точно так же!</p>
+        <p>Для хранения рисунков, фотографий, мультфильмов, сказок и игр в компьютере есть специальные <strong>устройства хранения информации</strong> — <strong>жёсткий диск</strong> и <strong>флеш-память</strong>. Они помнят всё, даже когда компьютер выключен из розетки!</p>
+
+        <!-- SVG Illustration: System Unit (Hard Drive) + Flash Drive + Memory Card -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 740 215" width="740" height="215" role="img" aria-label="Жёсткий диск внутри компьютера и флеш-память снаружи">
+            <!-- System unit with Hard Drive -->
+            <rect x="24" y="14" width="240" height="186" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="144" y="38" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="bold">Системный блок</text>
+            <!-- HDD inside -->
+            <rect x="54" y="54" width="180" height="106" rx="10" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="122" cy="107" r="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="122" cy="107" r="10" fill="#64748b"/>
+            <line x1="205" y1="142" x2="144" y2="112" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="205" cy="142" r="7" fill="#f59e0b"/>
+            <text x="144" y="182" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="bold">Жёсткий диск — «домашний шкаф»</text>
+
+            <!-- USB Flash Drive -->
+            <rect x="300" y="14" width="205" height="186" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <text x="402" y="38" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">USB-флешка</text>
+            <!-- USB metal plug -->
+            <rect x="342" y="88" width="38" height="36" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <rect x="351" y="96" width="10" height="7" fill="#475569"/>
+            <rect x="351" y="110" width="10" height="7" fill="#475569"/>
+            <!-- Flash body -->
+            <rect x="380" y="80" width="90" height="52" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="425" y="111" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">USB</text>
+            <circle cx="460" cy="106" r="4" fill="#93c5fd"/>
+            <text x="402" y="164" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Флеш-память —</text>
+            <text x="402" y="182" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">«карманный рюкзачок»</text>
+
+            <!-- Memory Card -->
+            <rect x="535" y="14" width="182" height="186" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="626" y="38" text-anchor="middle" fill="#5b21b6" font-size="14" font-weight="bold">Карта памяти</text>
+            <!-- SD Card shape -->
+            <polygon points="586,62 652,62 666,76 666,144 586,144" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+            <rect x="598" y="88" width="56" height="40" rx="4" fill="#a78bfa"/>
+            <text x="626" y="113" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">SD</text>
+            <text x="626" y="164" text-anchor="middle" fill="#5b21b6" font-size="13" font-weight="bold">Тоже флеш-память!</text>
+            <text x="626" y="182" text-anchor="middle" fill="#5b21b6" font-size="12">Для телефона и камеры</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная карта знаний:</strong> нажимай на кнопки ниже, чтобы поближе познакомиться с каждым хранителем информации!
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Жёсткий диск</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. USB-флешка</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Карта памяти</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Что у них общего?</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравним жёсткий диск и флешку</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вопрос</th>
+                <th>Жёсткий диск</th>
+                <th>Флешка (флеш-память)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Где живёт?</strong></td>
+                <td>Спрятан внутри системного блока или ноутбука</td>
+                <td>Снаружи — подключается в гнездо USB</td>
+              </tr>
+              <tr>
+                <td><strong>Какого размера?</strong></td>
+                <td>Похож на небольшую металлическую коробочку</td>
+                <td>Крошечная — легко помещается в карман или пенал</td>
+              </tr>
+              <tr>
+                <td><strong>Сколько поместится?</strong></td>
+                <td>Очень много: тысячи мультфильмов, фото и программ</td>
+                <td>Меньше, чем на диске, но хватит для уроков и рисунков</td>
+              </tr>
+              <tr>
+                <td><strong>Удобно ли носить в школу?</strong></td>
+                <td>Нет, он закреплён внутри компьютера</td>
+                <td>Да! Её создали специально, чтобы переносить файлы</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Дальше: Этап 2 — Секреты и правила &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Заглянем внутрь! Как они работают?</h2>
+        <p>Нажимай на кнопки, чтобы посмотреть секретное устройство жёсткого диска и флешки:</p>
+
+        <div class="step-controls" id="insideButtons">
+          <button class="step-chip active" onclick="setInsideStep(0, this)">1. Внутри жёсткого диска</button>
+          <button class="step-chip" onclick="setInsideStep(1, this)">2. Внутри флешки</button>
+          <button class="step-chip" onclick="setInsideStep(2, this)">3. Как подключать флешку</button>
+          <button class="step-chip" onclick="setInsideStep(3, this)">4. После выключения ПК</button>
+        </div>
+
+        <div class="svg-stage" id="insideSvgBox"></div>
+        <p class="callout-info" id="insideDesc"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Четыре важных правила бережного обращения</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <strong>1. Не тряси и не роняй компьютер!</strong>
+            Внутри жёсткого диска быстро крутятся тонкие диски. От удара они могут поцарапаться, и все файлы пропадут.
+          </div>
+          <div class="safety-card">
+            <strong>2. Закрывай флешку колпачком</strong>
+            Колпачок защищает металлический разъём USB от пыли, крошек в рюкзаке и поломки.
+          </div>
+          <div class="safety-card">
+            <strong>3. Вынимай флешку правильно!</strong>
+            Не выдёргивай флешку, пока на неё записываются файлы. Дождись окончания копирования и нажми «Безопасное извлечение».
+          </div>
+          <div class="safety-card">
+            <strong>4. Береги от воды и магнитов</strong>
+            Вода, грязь, сильный жар (возле батареи) и мощные магниты могут испортить память компьютера.
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Дальше: Этап 3 — Игры-тренажёры &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Game 1: Sorting -->
+      <div class="card">
+        <h2>Игра 1. «Шкаф или рюкзачок?» — выбери правильную память!</h2>
+        <p>Прочитай каждую задачу и выбери, какое устройство подойдёт лучше: <strong>жёсткий диск</strong> (внутри компьютера) или <strong>флеш-память</strong> (флешка / карта памяти):</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить ответы</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Game 2: Virtual Flash Drive Simulator -->
+      <div class="card">
+        <h2>Игра 2. «Запиши файлы на флешку!» (виртуальный тренажёр)</h2>
+        <p>У тебя есть пустая флешка на <strong>8 ГБ</strong>. Нужно записать на неё <strong>«Рисунок для урока» (1 ГБ)</strong> и ещё какие-нибудь любимые файлы так, чтобы:</p>
+        <ul>
+          <li>на флешке занялось <strong>не меньше 6 ГБ</strong>,</li>
+          <li>но <strong>не больше 8 ГБ</strong> (иначе файлы не поместятся!),</li>
+          <li>а в конце нажми кнопку <strong>«Безопасно извлечь флешку»</strong>!</li>
+        </ul>
+
+        <div class="flash-sim">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>Память флешки (всего 8 ГБ):</strong>
+            <span id="flashUsageText" style="font-weight:800; color:#0369a1;">Занято: 0 из 8 ГБ</span>
+          </div>
+          <div class="meter-wrap">
+            <div class="meter-fill" id="flashMeter">0 ГБ</div>
+          </div>
+
+          <div class="file-chips" id="fileChips"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-success" onclick="ejectFlash()">&#10004; Безопасно извлечь флешку</button>
+            <button class="btn btn-secondary" onclick="resetFlashSim()">Очистить флешку</button>
+          </div>
+        </div>
+        <div class="feedback-box" id="flashFeedback"></div>
+      </div>
+
+      <!-- Game 3: True or False Safety Rules -->
+      <div class="card">
+        <h2>Игра 3. «Верно или Неверно?» — проверь правила знатока!</h2>
+        <p>Отметь для каждого утверждения, правда это или выдумка:</p>
+        <div id="tfContainer"></div>
+        <button class="btn btn-primary" onclick="checkTfTask()">Проверить правила</button>
+        <div class="feedback-box" id="tfFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Дальше: Этап 4 — Проверка знаний &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговая проверка знаний</h2>
+        <p>Ответь на 6 вопросов, чтобы проверить себя и получить школьную оценку за урок!</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Твоё имя и фамилия (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Смирнова Маша">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="2 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Проверить тест и узнать оценку!</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Твой результат за урок</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">2 класс</span></p>
+          <p><strong>Тема урока:</strong> Устройства компьютера: жёсткий диск, флеш-память</p>
+          <p><strong>Дата урока:</strong> 08.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 2px solid #bae6fd; margin: 12px 0;">
+          <p><strong>Выполнение игр-тренажёров:</strong> <span id="resPracticeStatus">0 из 3 игр</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 6 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично! Молодец!)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Сделай скриншот этого окошка и покажи учителю (или отправь для оценки в журнал).</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест ещё раз</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к играм</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Management
+    const stageTitles = {
+      1: "Этап 1 из 4: Где компьютер хранит информацию?",
+      2: "Этап 2 из 4: Как устроены диск и флешка, и правила обращения",
+      3: "Этап 3 из 4: Игры-тренажёры (3 весёлых задания)",
+      4: "Этап 4 из 4: Итоговая проверка знаний и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Cards
+    const mindNodesData = [
+      {
+        title: "1. Жёсткий диск (главный хранитель дома)",
+        body: "<p><strong>Жёсткий диск</strong> (его ещё называют <em>винчестер</em>) живёт внутри системного блока или ноутбука. Он похож на <strong>большой домашний шкаф</strong>: на нём хранятся все программы, игры, мультфильмы и фотографии.</p>"
+      },
+      {
+        title: "2. USB-флешка (карманная память)",
+        body: "<p><strong>Флешка</strong> — это маленькое переносное устройство с <strong>флеш-памятью</strong>. Её подключают к компьютеру через разъём <strong>USB</strong>. Она похожа на школьный рюкзачок — на ней удобно принести свой рисунок или презентацию в класс!</p>"
+      },
+      {
+        title: "3. Карта памяти (SD / microSD)",
+        body: "<p><strong>Карта памяти</strong> — это тоже флеш-память, только ещё меньше (размером с ноготок!). Такие карточки вставляют в смартфоны, планшеты, фотоаппараты и электронные книги, чтобы хранить там фотографии и видео.</p>"
+      },
+      {
+        title: "4. Что общего у жёсткого диска и флеш-памяти?",
+        body: "<p>И жёсткий диск, и флеш-память — это <strong>долговременная (внешняя) память</strong> компьютера. Они бережно хранят все твои сохранённые файлы <strong>даже тогда, когда компьютер выключен</strong>!</p>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Inside & Safety Visual Steps
+    const insideSteps = [
+      {
+        desc: "<strong>Внутри жёсткого диска (HDD):</strong> спрятаны гладкие металлические магнитные диски, которые очень быстро крутятся, а специальная тонкая лапка (головка) записывает и читает с них информацию. Поэтому работающий компьютер нельзя трясти и ударять!",
+        svg: '<svg viewBox="0 0 640 175" width="640" height="175"><rect x="140" y="18" width="360" height="140" rx="14" fill="#334155" stroke="#0f172a" stroke-width="2.5"/><circle cx="255" cy="88" r="52" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><circle cx="255" cy="88" r="34" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/><circle cx="255" cy="88" r="14" fill="#64748b"/><line x1="425" y1="125" x2="292" y2="92" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><circle cx="425" cy="125" r="12" fill="#f59e0b"/><text x="415" y="54" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="bold">Магнитный диск крутится</text><text x="415" y="74" text-anchor="middle" fill="#fde68a" font-size="12">Головка читает файлы</text></svg>'
+      },
+      {
+        desc: "<strong>Внутри флешки:</strong> нет никаких крутящихся колёсиков! Вся информация хранится в крошечной электронной <strong>микросхеме (чипе)</strong>. Поэтому флешка такая маленькая, лёгкая, работает абсолютно бесшумно и не боится лёгкой тряски в рюкзаке.",
+        svg: '<svg viewBox="0 0 640 175" width="640" height="175"><rect x="115" y="54" width="76" height="66" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><rect x="132" y="68" width="18" height="12" fill="#475569"/><rect x="132" y="94" width="18" height="12" fill="#475569"/><rect x="191" y="38" width="290" height="98" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><rect x="215" y="54" width="240" height="66" rx="6" fill="#15803d"/><rect x="280" y="66" width="95" height="42" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><text x="327" y="92" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">ЧИП ПАМЯТИ</text><text x="153" y="148" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">Разъём USB</text><text x="336" y="156" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Внутри микросхема — ничего не крутится!</text></svg>'
+      },
+      {
+        desc: "<strong>Как подключать и вынимать флешку:</strong> аккуратно вставь USB-разъём в гнездо компьютера (не дави силой — если не входит, переверни флешку!). Когда закончишь сохранять файлы, нажми на значок флешки возле часов и выбери <strong>«Безопасное извлечение»</strong>.",
+        svg: '<svg viewBox="0 0 640 175" width="640" height="175"><rect x="65" y="45" width="150" height="84" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="165" y="72" width="38" height="30" rx="3" fill="#0f172a"/><text x="140" y="152" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Гнездо USB на ПК</text><line x1="255" y1="87" x2="315" y2="87" stroke="#0284c7" stroke-width="4"/><polygon points="248,87 262,79 262,95" fill="#0284c7"/><rect x="345" y="71" width="42" height="32" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="387" y="61" width="115" height="52" rx="10" fill="#0284c7" stroke="#0369a1" stroke-width="2"/><text x="444" y="92" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Флешка</text><text x="425" y="152" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">Вставляй ровно, вынимай безопасно!</text></svg>'
+      },
+      {
+        desc: "<strong>Что будет, если выключить компьютер?</strong> Все рисунки, сказки и игры, которые ты успел сохранить на <strong>жёсткий диск</strong> или <strong>флешку</strong>, никуда не пропадут! Когда ты снова включишь компьютер завтра, они будут на месте.",
+        svg: '<svg viewBox="0 0 640 175" width="640" height="175"><rect x="75" y="34" width="160" height="106" rx="12" fill="#1e293b" stroke="#475569" stroke-width="3"/><text x="155" y="84" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="bold">Компьютер</text><text x="155" y="106" text-anchor="middle" fill="#f87171" font-size="13" font-weight="bold">ВЫКЛЮЧЕН</text><text x="305" y="95" text-anchor="middle" fill="#0284c7" font-size="26" font-weight="bold">&rArr;</text><rect x="365" y="34" width="215" height="106" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="472" y="72" text-anchor="middle" fill="#14532d" font-size="15" font-weight="bold">&#10004; Файлы в безопасности!</text><text x="472" y="96" text-anchor="middle" fill="#15803d" font-size="13">На жёстком диске</text><text x="472" y="116" text-anchor="middle" fill="#15803d" font-size="13">и на флешке всё сохранилось</text></svg>'
+      }
+    ];
+
+    function setInsideStep(idx, btnEl) {
+      document.querySelectorAll('#insideButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('insideSvgBox').innerHTML = insideSteps[idx].svg;
+      document.getElementById('insideDesc').innerHTML = insideSteps[idx].desc;
+    }
+
+    // Stage 3 — Game 1: Sort Hard Drive vs Flash Memory
+    const sortItemsData = [
+      { id: 0, text: "Принести свой рисунок из дома на школьный компьютер", type: "flash" },
+      { id: 1, text: "Хранить дома в системном блоке все установленные программы и игры", type: "hdd" },
+      { id: 2, text: "Сохранить новые фотографии в телефоне или фотоаппарате (карта памяти)", type: "flash" },
+      { id: 3, text: "Подарить другу запись любимого мультфильма, чтобы он посмотрел его дома", type: "flash" },
+      { id: 4, text: "Хранить огромный домашний архив из тысяч видеороликов внутри компьютера", type: "hdd" },
+      { id: 5, text: "Носить в пенале презентацию для выступления у доски", type: "flash" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-hdd" onclick="pickSort(' + item.id + ', \'hdd\')">Жёсткий диск (дома)</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-flash" onclick="pickSort(' + item.id + ', \'flash\')">Флеш-память (с собой)</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById('sort-' + id + '-hdd').classList.toggle('picked', val === 'hdd');
+      document.getElementById('sort-' + id + '-flash').classList.toggle('picked', val === 'flash');
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выбери устройство памяти для всех 6 задач!";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Умница! Все 6 задач решены правильно (6 из 6)! Ты отлично знаешь, когда нужен жёсткий диск, а когда — флешка!";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно " + correct + " из 6. Вспомни: всё, что нужно переносить с собой или вставлять в телефон — это флеш-память; большой склад дома в компьютере — жёсткий диск.";
+      }
+    }
+
+    // Stage 3 — Game 2: Virtual 8 GB Flash Drive Simulator
+    const simFiles = [
+      { id: 0, name: "Рисунок для урока", size: 1, required: true },
+      { id: 1, name: "Весёлый мультфильм", size: 3, required: false },
+      { id: 2, name: "Компьютерная игра", size: 2, required: false },
+      { id: 3, name: "Сборник песенок", size: 1, required: false },
+      { id: 4, name: "Большой фильм о космосе", size: 4, required: false },
+      { id: 5, name: "Фотографии с каникул", size: 2, required: false }
+    ];
+    let chosenFiles = {};
+
+    function renderFlashSim() {
+      var box = document.getElementById('fileChips');
+      box.innerHTML = simFiles.map(function(f) {
+        var on = !!chosenFiles[f.id];
+        return '<button class="file-btn ' + (on ? 'chosen' : '') + '" onclick="toggleSimFile(' + f.id + ')">' +
+          '<span>' + (on ? '&#10004; ' : '+ ') + f.name + '</span>' +
+          '<span class="file-size-tag">' + f.size + ' ГБ</span>' +
+        '</button>';
+      }).join('');
+
+      var total = 0;
+      simFiles.forEach(function(f) {
+        if (chosenFiles[f.id]) total += f.size;
+      });
+
+      var pct = Math.min(100, Math.round((total / 8) * 100));
+      var meter = document.getElementById('flashMeter');
+      meter.style.width = pct + '%';
+      meter.textContent = total + ' ГБ';
+      meter.classList.toggle('over', total > 8);
+
+      var txt = document.getElementById('flashUsageText');
+      if (total > 8) {
+        txt.style.color = '#dc2626';
+        txt.textContent = 'Переполнение! Занято ' + total + ' из 8 ГБ (убери лишний файл!)';
+      } else {
+        txt.style.color = '#0369a1';
+        txt.textContent = 'Занято: ' + total + ' из 8 ГБ (свободно ' + (8 - total) + ' ГБ)';
+      }
+    }
+
+    function toggleSimFile(id) {
+      chosenFiles[id] = !chosenFiles[id];
+      document.getElementById('flashFeedback').className = "feedback-box";
+      renderFlashSim();
+    }
+
+    function resetFlashSim() {
+      chosenFiles = {};
+      document.getElementById('flashFeedback').className = "feedback-box";
+      renderFlashSim();
+    }
+
+    function ejectFlash() {
+      var fb = document.getElementById('flashFeedback');
+      var total = 0;
+      simFiles.forEach(function(f) {
+        if (chosenFiles[f.id]) total += f.size;
+      });
+      var hasDrawing = !!chosenFiles[0];
+
+      if (total > 8) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Ой! Файлы не поместились на флешку (" + total + " ГБ больше 8 ГБ). Убери что-нибудь лишнее и попробуй снова!";
+      } else if (!hasDrawing) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Ты забыл записать главное задание — «Рисунок для урока» (1 ГБ)! Добавь его на флешку.";
+      } else if (total < 6) {
+        fb.className = "feedback-box err";
+        fb.textContent = "На флешке ещё много свободного места (занято всего " + total + " ГБ). Добавь ещё файлы, чтобы получилось от 6 до 8 ГБ!";
+      } else {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Ура! Флешка заполнена идеально (" + total + " из 8 ГБ, рисунок для урока на месте) и безопасно извлечена! Игра 2 пройдена!";
+        practiceSolved[1] = true;
+      }
+    }
+
+    // Stage 3 — Game 3: True or False
+    const tfData = [
+      { id: 0, text: "Жёсткий диск находится внутри системного блока компьютера.", ans: "yes" },
+      { id: 1, text: "Если выключить компьютер, все файлы на флешке сразу сотрутся.", ans: "no" },
+      { id: 2, text: "Флешку нужно беречь от воды и закрывать колпачком.", ans: "yes" },
+      { id: 3, text: "Флешку можно резко выдёргивать прямо во время записи файла.", ans: "no" }
+    ];
+    const userTf = {};
+
+    function renderTfTask() {
+      var container = document.getElementById('tfContainer');
+      container.innerHTML = tfData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="tf-' + item.id + '-yes" onclick="pickTf(' + item.id + ', \'yes\')">&#10004; Верно</button>' +
+            '<button class="choice-pill" id="tf-' + item.id + '-no" onclick="pickTf(' + item.id + ', \'no\')">&#10006; Неверно</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickTf(id, val) {
+      userTf[id] = val;
+      document.getElementById('tf-' + id + '-yes').classList.toggle('picked', val === 'yes');
+      document.getElementById('tf-' + id + '-no').classList.toggle('picked', val === 'no');
+    }
+
+    function checkTfTask() {
+      var fb = document.getElementById('tfFeedback');
+      if (Object.keys(userTf).length < tfData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Ответь на все 4 утверждения!";
+        return;
+      }
+      var correct = 0;
+      tfData.forEach(function(item) {
+        if (userTf[item.id] === item.ans) correct++;
+      });
+      if (correct === tfData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! Все 4 правила определены верно (4 из 4)! Ты настоящий знаток компьютерной памяти!";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно " + correct + " из 4. Помни: флешка хранит файлы без электричества, и вынимать её нужно только после окончания записи!";
+      }
+    }
+
+    // Stage 4: Quiz Data (6 questions, 2nd grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Какое устройство хранения информации находится ВНУТРИ системного блока и вмещает очень много программ и мультфильмов?",
+        options: [
+          "Компьютерная мышь",
+          "Жёсткий диск",
+          "Принтер",
+          "Клавиатура"
+        ],
+        answer: 1,
+        explain: "Жёсткий диск расположен внутри системного блока и служит главным «шкафом» для хранения файлов."
+      },
+      {
+        type: "single",
+        q: "2. Какое устройство лучше всего положить в карман, чтобы принести свой рисунок на урок в школу?",
+        options: [
+          "Монитор",
+          "Системный блок",
+          "USB-флешку",
+          "Колонки"
+        ],
+        answer: 2,
+        explain: "USB-флешка маленькая, лёгкая и создана специально для переноса файлов с одного компьютера на другой."
+      },
+      {
+        type: "single",
+        q: "3. Что случится с рисунком, сохранённым на флешке, если выключить компьютер?",
+        options: [
+          "Рисунок исчезнет навсегда",
+          "Рисунок сохранится на флешке и его можно будет открыть снова",
+          "Рисунок станет чёрно-белым",
+          "Флешка перестанет работать"
+        ],
+        answer: 1,
+        explain: "Флеш-память и жёсткий диск — это долговременная память, она сохраняет файлы даже без электричества."
+      },
+      {
+        type: "multi",
+        q: "4. Выбери ДВА устройства, которые относятся к флеш-памяти:",
+        options: [
+          "USB-флешка",
+          "Карта памяти для телефона и фотоаппарата (SD / microSD)",
+          "Компьютерный микрофон",
+          "Игровой джойстик"
+        ],
+        answers: [0, 1],
+        explain: "И USB-флешка, и карта памяти (SD / microSD) используют электронную микросхему флеш-памяти."
+      },
+      {
+        type: "single",
+        q: "5. Как правильно вытащить флешку из компьютера после записи файла?",
+        options: [
+          "Резко дёрнуть её, пока файл ещё записывается",
+          "Дождаться конца записи и нажать «Безопасное извлечение»",
+          "Выключить свет во всей комнате",
+          "Подуть на компьютер"
+        ],
+        answer: 1,
+        explain: "Если выдернуть флешку во время записи, файл может повредиться. Нужно всегда дождаться конца записи и использовать безопасное извлечение."
+      },
+      {
+        type: "text",
+        q: "6. Отгадай загадку и допиши одно слово: «Он живёт внутри системного блока и хранит все игры и рисунки, как большой шкаф. Это жёсткий ...»",
+        validAnswers: ["диск"],
+        explain: "Правильный ответ — жёсткий ДИСК!"
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "text") {
+          inputsHtml = '<input type="text" id="q_txt_' + idx + '" class="text-input" placeholder="Напиши одно слово...">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "text") {
+          var raw = (document.getElementById('q_txt_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Правильно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Не совсем так.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 83) {
+        gradeText = "Оценка: 5 (Отлично! Молодец!)";
+        gradeClass = "grade-5";
+      } else if (pct >= 66) {
+        gradeText = "Оценка: 4 (Хорошо!)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Старайся ещё!)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Повтори урок и попробуй снова)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "2 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 игр выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setInsideStep(0, document.querySelector('#insideButtons .step-chip'));
+    renderSortTask();
+    renderFlashSim();
+    renderTfTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
